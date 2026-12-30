@@ -2,41 +2,77 @@
 version: v0.4
 
 project:
-  name: "Erdős 1218 on a countable colouring of triples"
+  name: "Erdős 1218 under GCH — A countable colouring of triples"
   description: >-
-    Assuming GCH, let λ be aleph indexed by the initial ordinal of
-    aleph_(ω+1). On λ⁺ points there is a colouring of unordered triples
-    by natural numbers with no zero set of size λ and no four points
-    monochromatic in a single positive colour.
+    Assume the Generalised Continuum Hypothesis. Let β be the initial
+    ordinal of ℵ_(ω+1) and let λ = ℵ_β. We construct a colouring of the
+    unordered triples of λ⁺ points by natural numbers. Every set of size λ
+    contains a triple of nonzero colour, and no four points have all four
+    triples in the same nonzero colour. This gives the negative partition
+    relation asked for in Erdős problem 1218.
   authors:
-    - Anonymous
+    - Tokengrinder
+  responsible_maintainers:
+    - Tokengrinder
   license: Apache-2.0
 
 sources:
   - title: "Partition relations for cardinal numbers"
     authors: ["Paul Erdős", "András Hajnal", "Richard Rado"]
     id: "https://users.renyi.hu/~p_erdos/1965-14.pdf#page=39"
-    type: article
+    type: paper
     location: "Problem 2, page 131"
     relationship: background
     note: "The colouring refutes the positive arrow in Problem 2 under GCH."
+  - title: "Unsolved problems in set theory"
+    authors: ["Paul Erdős", "András Hajnal"]
+    id: "https://users.renyi.hu/~p_erdos/1971-28.pdf#page=4"
+    type: paper
+    location: "Problem 1, page 20"
+    relationship: background
+    note: "The question asks for the negative relation under GCH."
   - title: "Erdős Problems, problem 1218"
     id: "https://www.erdosproblems.com/1218"
     type: other
-    relationship: formalizes
-    note: "The corrected negative relation has first target λ."
+    relationship: background
+    note: "In the corrected question the target for colour zero is λ."
+  - title: "Walks on Ordinals and Their Characteristics"
+    authors: ["Stevo Todorčević"]
+    id: "https://doi.org/10.1007/978-3-7643-8529-3"
+    type: book
+    relationship: background
+    note: "Walks and DotCSV's conditional construction inspired comparisons at cuts."
+  - title: "A transversal construction for Erdős 1168"
+    authors: ["Ian Qvist"]
+    id: "https://github.com/lefttosolve2/open-math-agents/pull/3357"
+    type: other
+    relationship: other
+    note: "The pair colouring uses the transversal argument developed further by Svyable."
+  - title: "Pair transitivity defects"
+    authors: ["Svyable"]
+    id: "https://github.com/Svyable/erdos-1218-palomar/pull/11"
+    type: other
+    relationship: other
+    note: "Svyable gave the local defect test and the exclusion on three faces."
   - title: "A countable triple colouring for Erdős 1218"
     type: original-proof
-    location: "PROOF.md and TREE.md"
-    relationship: formalizes
+    location: "Erdos1218Proof.lean, PROOF.md and TREE.md"
+    relationship: other
     note: >-
       Ordered trees give simultaneous separation on a whole interval.
-      See CREDITS.md for the mathematical sources and scope of the searches.
+      The argument uses no additional square or trace hypothesis.
+      As of 30 December 2026, we found no earlier proof of this instance
+      from GCH alone in the sources searched. See CREDITS.md for details.
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/4bcb7e30d5b49d8d753a7b5048cf07170bf4c728/FormalConjectures/ErdosProblems/1218.lean"
     relationship: adapts
     note: "Retains the declaration and tests and supplies the proof."
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000069&version=1"
+    relationship: other
+    note: >-
+      The registered variants use the larger target λ⁺ for colour zero
+      or assume that λ is not a strong limit. GCH makes λ a strong limit.
   - id: "https://github.com/Svyable/erdos-1168/blob/19215ff4855a5f19d3471f49394da6b198b1f026/Erdos1218/EHR1168.lean"
     relationship: builds-on
     note: "Pair construction, following Ian Qvist as credited there."
@@ -54,7 +90,8 @@ classification:
 status:
   scope: >-
     The sole result claimed here is the affirmative answer to the
-    corrected negative partition question under GCH.
+    corrected negative partition question under GCH. The separate placeholder
+    in Challenge.lean marks the comparison target only.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -63,11 +100,13 @@ status:
       file: Erdos1218Proof.lean
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
       literature_dependencies: []
 
 automation:
   methods:
     - method: agent
+      framework: OpenAI Codex
       tool_setup: >-
         AI developed the mathematical argument, wrote and checked the Lean
         proof and prepared the repository under human direction.
@@ -78,7 +117,9 @@ automation:
 fidelity:
   divergences: >-
     The theorem header and target function match the pinned source.
-    The catalogue attribute is preserved. The unrelated variant is omitted.
+    The reviewed source retains the upstream catalogue attribute and omits
+    the variant. The comparison uses Lean 4.36.0 and the same statement
+    and definitions. The archived verification uses Lean 4.33.1.
 
 review:
   status: agent-reviewed

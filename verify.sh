@@ -19,7 +19,9 @@ git init -q "$fc"
 git -C "$fc" fetch -q --no-tags --depth=1 "$url" "$pin"
 git -C "$fc" checkout -q --detach FETCH_HEAD
 test "$(git -C "$fc" rev-parse HEAD)" = "$pin"
-cmp lean-toolchain "$fc/lean-toolchain"
+# Reproduce the reviewed build independently of the Palomar toolchain.
+test "$(cat "$fc/lean-toolchain")" = leanprover/lean4:v4.33.1
+export ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1
 unit=Erdos1218Proof
 src="$unit.lean"
 question="$fc/FormalConjectures/ErdosProblems/1218.lean"

@@ -53,7 +53,26 @@ the separate variant is omitted. Lean checked the 2,921-line file and
 its kernel replay. The theorem depends only on `propext`,
 `Classical.choice` and `Quot.sound`.
 
-## Repeat the check
+## Palomar comparison
+
+The [Lake project](lakefile.toml) uses Lean 4.36.0 and [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/6c5ff785790fdba597e7f74f8eab32addf9e77c1/lakefile.toml).
+It builds the [reviewed proof](https://github.com/tokengr1nder/Erdos1218/blob/75031a0c31ad96045de1eed8d2a62eadde6c14ff/Erdos1218Proof.lean#L2915-L2921)
+unchanged. Lean 4.36.0 reports deprecation warnings for some names.
+[Challenge.lean](Challenge.lean) imports only Mathlib and states the theorem
+with the same definitions of GCH, the partition relation and the targets.
+Its single placeholder marks the comparison target. The proof has no
+placeholder and does not import the challenge. See [NOTICE](NOTICE).
+
+```sh
+sha256sum -c SHA256SUMS
+lake build Erdos1218Proof Challenge
+lake env leanchecker -v Erdos1218Proof
+```
+
+The [preflight workflow](.github/workflows/preflight.yml) runs the full
+mechanical comparison specified in [comparator.json](comparator.json).
+
+## Repeat the original check
 
 On Linux, install [Elan](https://github.com/leanprover/elan), with `lean`
 and `lake` on `PATH`, plus Git, Bash 4 or later, `jq` and the usual GNU
@@ -66,7 +85,7 @@ bash verify.sh
 
 [The script](verify.sh) checks the source checksum, fetches the pinned
 Formal Conjectures commit and compares the statement, definition and
-five tests byte for byte. Elan selects [Lean 4.33.1](lean-toolchain).
+five tests byte for byte. Elan selects [Lean 4.33.1](https://github.com/tokengr1nder/Erdos1218/blob/75031a0c31ad96045de1eed8d2a62eadde6c14ff/lean-toolchain).
 Lake retrieves the prebuilt dependencies for [Mathlib `0df444a3`](https://github.com/leanprover-community/mathlib4/tree/0df444a360eaa60ab8c11dca51a86af692955474).
 Allow space for that download and a temporary build. The script builds
 the 281 utility modules from source, checks the proof with warnings as
