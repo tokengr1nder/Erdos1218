@@ -1,0 +1,96 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+
+project:
+  name: "Erdős 1218 on a countable colouring of triples"
+  description: >-
+    Assuming GCH, let λ be aleph indexed by the initial ordinal of
+    aleph_(ω+1). On λ⁺ points there is a colouring of unordered triples
+    by natural numbers with no zero set of size λ and no four points
+    monochromatic in a single positive colour.
+  authors:
+    - Anonymous
+  license: Apache-2.0
+
+sources:
+  - title: "Partition relations for cardinal numbers"
+    authors: ["Paul Erdős", "András Hajnal", "Richard Rado"]
+    id: "https://users.renyi.hu/~p_erdos/1965-14.pdf#page=39"
+    type: article
+    location: "Problem 2, page 131"
+    relationship: background
+    note: "The colouring refutes the positive arrow in Problem 2 under GCH."
+  - title: "Erdős Problems, problem 1218"
+    id: "https://www.erdosproblems.com/1218"
+    type: other
+    relationship: formalizes
+    note: "The corrected negative relation has first target λ."
+  - title: "A countable triple colouring for Erdős 1218"
+    type: original-proof
+    location: "PROOF.md and TREE.md"
+    relationship: formalizes
+    note: >-
+      Ordered trees give simultaneous separation on a whole interval.
+      See CREDITS.md for the mathematical sources and scope of the searches.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/4bcb7e30d5b49d8d753a7b5048cf07170bf4c728/FormalConjectures/ErdosProblems/1218.lean"
+    relationship: adapts
+    note: "Retains the declaration and tests and supplies the proof."
+  - id: "https://github.com/Svyable/erdos-1168/blob/19215ff4855a5f19d3471f49394da6b198b1f026/Erdos1218/EHR1168.lean"
+    relationship: builds-on
+    note: "Pair construction, following Ian Qvist as credited there."
+  - id: "https://github.com/Svyable/erdos-1218-palomar/pull/11"
+    relationship: other
+    note: "Svyable gave the same defect test and three-face obstruction."
+  - id: "https://github.com/dotcsv/ErdosProblems/tree/25dab13992a2500ec096c476571ef355b28b9029/problems/1218"
+    relationship: other
+    note: "Conditional results using walks, with additional set-theoretic hypotheses."
+
+classification:
+  arxiv: [math.LO, math.CO]
+  msc2020: ["03E02", "05D10"]
+
+status:
+  scope: >-
+    The sole result claimed here is the affirmative answer to the
+    corrected negative partition question under GCH.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: Erdos1218.erdos_1218
+      file: Erdos1218Proof.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        AI developed the mathematical argument, wrote and checked the Lean
+        proof and prepared the repository under human direction.
+      prompting_notes: >-
+        The instructions required the exact official statement, kernel
+        verification and only the three standard axioms.
+
+fidelity:
+  divergences: >-
+    The theorem header and target function match the pinned source.
+    The catalogue attribute is preserved. The unrelated variant is omitted.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Independent AI review compared the question and the Lean type,
+    replayed the proof and checked an extraction to a natural-number
+    colouring. A separate rebuild also passed. No human peer review is claimed.
+
+alignment:
+  namespace: Erdos1218
+  statements:
+    - source: "Erdős problem 1218, corrected statement"
+      lean: Erdos1218.erdos_1218
+      module: Erdos1218Proof
+      status: proved
