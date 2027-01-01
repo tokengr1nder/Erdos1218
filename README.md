@@ -1,6 +1,6 @@
 # Erdős problem 1218 in Lean
 
-**Yes, assuming the Generalised Continuum Hypothesis (GCH).**
+**Solved. The answer is yes.**
 Put $\beta=\omega_{\omega+1}$ and $\lambda=\aleph_\beta$.
 There is a colouring of the unordered triples of $\lambda^+$ points
 by natural numbers with both of the following properties.

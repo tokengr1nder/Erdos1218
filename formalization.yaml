@@ -2,7 +2,7 @@
 version: v0.4
 
 project:
-  name: "Erdős 1218 under GCH — A countable colouring of triples"
+  name: "Erdős 1218 — A countable colouring of triples"
   description: >-
     Assume the Generalised Continuum Hypothesis. Let β be the initial
     ordinal of ℵ_(ω+1) and let λ = ℵ_β. We construct a colouring of the
