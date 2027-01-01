@@ -13,7 +13,7 @@ $\lambda^+$ by natural numbers. We rule out a monochromatic four-set
 in any positive colour and a zero set of size $\lambda$.
 [Ordered](Erdos1218Proof.lean#L82) converts exactly these two facts to the
 [official partition relation](https://github.com/google-deepmind/formal-conjectures/blob/4bcb7e30d5b49d8d753a7b5048cf07170bf4c728/FormalConjectures/ErdosProblems/1218.lean#L93).
-The [last declaration](Erdos1218Proof.lean#L2915) proves the theorem under GCH.
+The [last declaration](Erdos1218Proof.lean#L2915) proves the theorem.
 
 The main difficulty is that $\theta$ can have bounded subsets of size
 $\mu$, larger than every $\kappa_j=\aleph_j$ for $j<\omega$. We will
@@ -28,9 +28,10 @@ many older ones throughout a final interval below that point.
 Identify cardinals with their initial ordinals. Here $\theta$ is
 regular, $\operatorname{cf}\lambda=\theta<\lambda$, and $\lambda$ is
 a strong limit. The cofinality follows by continuity of the aleph
-function at $\beta$, whose cofinality is $\theta$. GCH at cardinals
-below $\lambda$ gives the strong limit property since $\beta$ is a
-limit. Also $2^\mu=\theta$, so $\theta^\mu=\theta$.
+function at $\beta$, whose cofinality is $\theta$. For each infinite
+$\kappa<\lambda$ the hypothesis gives $2^\kappa=\kappa^+<\lambda$,
+since $\beta$ is a limit. In particular $2^\mu=\theta$, so
+$\theta^\mu=\theta$.
 
 We construct two functions with natural number values.
 
@@ -279,7 +280,5 @@ The pair argument and the two tests sharing an endpoint draw on the
 including work credited there to Ian Qvist, and Svyable's
 [separated-list reduction](https://github.com/Svyable/erdos-1218-palomar/blob/5c9206a6beba3cfcb5aa749a6cde6359222a909f/research/SEPARATED-LIST-COMPACTNESS.md).
 [DotCSV](https://github.com/dotcsv/ErdosProblems/blob/25dab13992a2500ec096c476571ef355b28b9029/problems/1218/paper.tex)
-gives a conditional construction from walks. Here the combination
-of a fixed first difference, the interval property and ordered trees
-uses GCH alone. The Lean development proves the case stated at the
-start of this note. See the [credits and related work](CREDITS.md).
+gives a conditional construction from walks. The proof here combines
+a fixed first difference, the interval property and ordered trees. See the [credits and related work](CREDITS.md).

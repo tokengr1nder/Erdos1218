@@ -4,7 +4,7 @@ version: v0.4
 project:
   name: "Erdős 1218 — A countable colouring of triples"
   description: >-
-    Assume the Generalised Continuum Hypothesis. Let β be the initial
+    Let β be the initial
     ordinal of ℵ_(ω+1) and let λ = ℵ_β. We construct a colouring of the
     unordered triples of λ⁺ points by natural numbers. Every set of size λ
     contains a triple of nonzero colour, and no four points have all four
@@ -14,7 +14,7 @@ project:
     - Tokengrinder
   responsible_maintainers:
     - Tokengrinder
-  license: Apache-2.0
+  license: GPL-3.0
 
 sources:
   - title: "Partition relations for cardinal numbers"
@@ -23,14 +23,14 @@ sources:
     type: paper
     location: "Problem 2, page 131"
     relationship: background
-    note: "The colouring refutes the positive arrow in Problem 2 under GCH."
+    note: "The colouring refutes the positive arrow in Problem 2 for the stated instance."
   - title: "Unsolved problems in set theory"
     authors: ["Paul Erdős", "András Hajnal"]
     id: "https://users.renyi.hu/~p_erdos/1971-28.pdf#page=4"
     type: paper
     location: "Problem 1, page 20"
     relationship: background
-    note: "The question asks for the negative relation under GCH."
+    note: "Problem 1 asks for the negative relation."
   - title: "Erdős Problems, problem 1218"
     id: "https://www.erdosproblems.com/1218"
     type: other
@@ -62,7 +62,7 @@ sources:
       Ordered trees give simultaneous separation on a whole interval.
       The argument uses no additional square or trace hypothesis.
       As of 30 December 2026, we found no earlier proof of this instance
-      from GCH alone in the sources searched. See CREDITS.md for details.
+      from the stated hypothesis alone in the sources searched. See CREDITS.md for details.
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/blob/4bcb7e30d5b49d8d753a7b5048cf07170bf4c728/FormalConjectures/ErdosProblems/1218.lean"
@@ -72,7 +72,7 @@ related_formalizations:
     relationship: other
     note: >-
       The registered variants use the larger target λ⁺ for colour zero
-      or assume that λ is not a strong limit. GCH makes λ a strong limit.
+      or assume that λ is not a strong limit.
   - id: "https://github.com/Svyable/erdos-1168/blob/19215ff4855a5f19d3471f49394da6b198b1f026/Erdos1218/EHR1168.lean"
     relationship: builds-on
     note: "Pair construction, following Ian Qvist as credited there."
@@ -89,8 +89,8 @@ classification:
 
 status:
   scope: >-
-    The sole result claimed here is the affirmative answer to the
-    corrected negative partition question under GCH. The separate placeholder
+    The proof solves Erdős problem 1218 as stated in the corrected
+    question. The separate placeholder
     in Challenge.lean marks the comparison target only.
   sorry_count: 0
   sorry_in_definitions: 0

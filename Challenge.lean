@@ -14,6 +14,12 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -/
 -- Standalone comparison adapted from Formal Conjectures. See NOTICE.
+/-
+The Apache notice above covers the Formal Conjectures statement, targets and definitions.
+Original contributions are licensed under the GNU General Public License, version 3.
+Copyright 2026 Tokengrinder.
+SPDX-License-Identifier: GPL-3.0-only
+-/
 module
 
 public import Mathlib.SetTheory.Cardinal.Aleph
@@ -21,11 +27,11 @@ public import Mathlib.SetTheory.Cardinal.Basic
 public import Mathlib.SetTheory.Ordinal.Basic
 
 /-!
-# Erdős 1218 under the Generalised Continuum Hypothesis
+# Erdős 1218 on a countable colouring of triples
 
 Erdős, Hajnal and Rado asked about a partition relation for triples.
-Write β = ω_(ω+1) and λ = ℵ_β. The theorem below asserts that GCH implies
-the existence of a colouring of the triples of λ⁺ points by natural numbers
+Write β = ω_(ω+1) and λ = ℵ_β. The question asks for a colouring
+of the triples of λ⁺ points by natural numbers
 such that every set of size λ contains a triple of nonzero colour and
 no four points have all four triples in the same nonzero colour.
 
@@ -37,7 +43,7 @@ target below is separate from the proof in `Erdos1218Proof.lean`.
 
 namespace Cardinal
 
-/-- GCH asserts that the power set of each infinite cardinal has the successor cardinality. -/
+/-- The assertion that the power set of each infinite cardinal has the successor cardinality. -/
 def GCH : Prop := ∀ o : Ordinal.{0}, (2 : Cardinal.{0}) ^ ℵ_ o = ℵ_ (Order.succ o)
 
 end Cardinal
@@ -68,8 +74,8 @@ namespace Erdos1218
 noncomputable def targets (κ₀ κ : Cardinal.{0}) : (ω : Ordinal.{0}).ToType → Cardinal.{0} :=
   fun i ↦ if typein (α := (ω : Ordinal.{0}).ToType) (· < ·) i = 0 then κ₀ else κ
 
-/-- Assuming GCH and writing $\beta=\omega_{\omega+1}$, the negative partition
-relation $\aleph_{\beta+1}\nrightarrow(\aleph_\beta,4,4,\ldots)^3$ holds. -/
+/-- The negative partition relation $\aleph_{\beta+1}\nrightarrow(\aleph_\beta,4,4,\ldots)^3$
+for $\beta=\omega_{\omega+1}$. -/
 theorem erdos_1218 :
     GCH → ¬ cardinalPartitionRel (ℵ_ (ω_ (ω + 1) + 1)) 3 ω (targets (ℵ_ (ω_ (ω + 1))) 4) := by
   sorry

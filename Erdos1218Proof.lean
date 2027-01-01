@@ -1,12 +1,12 @@
 /-
+Copyright 2026 Tokengrinder. The original proof is licensed under GPL version 3.
+SPDX-License-Identifier: GPL-3.0-only
+The following Apache notice covers the Formal Conjectures statement, targets and tests.
 Copyright 2026 The Formal Conjectures Authors.
-
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at
-
     https://www.apache.org/licenses/LICENSE-2.0
-
 Unless required by applicable law or agreed to in writing, software
 distributed under the License is distributed on an "AS IS" BASIS,
 WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
@@ -2904,12 +2904,12 @@ Assume the Generalised Continuum Hypothesis and let $\beta=\omega_{\omega+1}$. I
 $$\aleph_{\beta+1} \not\to (\aleph_\beta,4,\ldots,4)^3$$
 (where there are countably infinitely many copies of $4$)?
 
-A problem of Erdős, Hajnal, and Rado. In [ErHa71] Erdős and Hajnal describe this as the only
-problem of this type (concerning generalisations of Ramsey's theorem for cardinal numbers), not
-involving strongly inaccessible cardinals, that remains unsolved assuming GCH. The corrected
-statement agrees with the least instance of the conjecture in [EHR65, p. 131]. Problem 1 in
-Komjáth's update [Ko25b] instead prints the first target as $\aleph_{\beta+1}$; that weaker
-negative relation, also present in the earlier wording of the problem page, is treated below.
+Erdős, Hajnal and Rado posed the positive arrow in [EHR65, p. 131].
+The corrected statement agrees with the least instance of their conjecture.
+Erdős and Hajnal recorded the question as Problem 1 in [ErHa71].
+Komjáth's update [Ko25b] gives $\aleph_{\beta+1}$ as the target for colour zero.
+The same target occurred in an earlier version of the problem page.
+The corrected question uses the smaller target $\aleph_\beta$.
 -/
 @[category research open, question, AMS 3 5]
 theorem erdos_1218 :

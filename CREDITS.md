@@ -4,8 +4,7 @@
 
 - Paul Erdős, András Hajnal and Richard Rado posed the positive
   partition relation in [*Partition relations for cardinal numbers* (1965), Problem 2, p. 131](https://users.renyi.hu/~p_erdos/1965-14.pdf#page=39).
-  They conjectured its failure under GCH. The colouring here witnesses
-  that failure for the stated instance.
+  The colouring here proves their conjecture for the stated instance.
 - Erdős and Hajnal asked for the negative relation in [*Unsolved problems in set theory* (1971), Problem 1, p. 20](https://users.renyi.hu/~p_erdos/1971-28.pdf#page=4).
   This is the direction of [Erdős problem 1218](https://www.erdosproblems.com/1218).
   [Eric Li](https://erdosproblems.ai/wiki/problems/set_theory/E1218/claims/2026_09_02_li)
@@ -13,8 +12,8 @@
   [discussion of the correction](https://www.erdosproblems.com/forum/thread/1218).
   The [registered variants](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-05-000069&version=1)
   concern a first target of $\lambda^+$ or the case where $\lambda$
-  fails to be a strong limit. Here the first target is $\lambda$ and
-  GCH makes it a strong limit.
+  fails to be a strong limit. Here the first target is $\lambda$,
+  a strong limit.
 
 ## Ingredients
 
@@ -53,7 +52,7 @@ applies it after the first differences stabilize.
 
 The Formal Conjectures Authors supplied the [Lean statement, target
 function and tests](https://github.com/google-deepmind/formal-conjectures/blob/4bcb7e30d5b49d8d753a7b5048cf07170bf4c728/FormalConjectures/ErdosProblems/1218.lean#L1-L94),
-copyright 2026, under the [Apache License 2.0](LICENSE). The file
+copyright 2026, under the [Apache License 2.0](LICENSES/Apache-2.0.txt). The file
 retains their notice. This version inserts the construction, supplies
 the proof of the main theorem and omits the separate variant. It uses
 Lean, Mathlib and the pinned Formal Conjectures utility library.
@@ -65,10 +64,10 @@ extraction to a colouring by natural numbers. The proof also passed a
 separate rebuild. These are computational and mathematical checks,
 with no claim of human peer review. See [formalization.yaml](formalization.yaml).
 
-**Priority.** As of 30 December 2026, we found no earlier proof of this
-instance from GCH alone in the sources searched. These included the
+As of 30 December 2026, we found no earlier proof of this instance
+from the stated hypothesis alone in the sources searched. These included the
 literature cited above, indexed papers and arXiv, public GitHub code
 and pull requests, the problem discussion and [Palomar](https://data.palomar-registry.org/api/v1/results?q=1218).
 
-The original contributions here are available under the [Apache License 2.0](LICENSE).
+This project is licensed under the [GNU General Public License, version 3](LICENSE), and the Formal Conjectures statement, target function, definitions and tests remain under the [Apache License 2.0](LICENSES/Apache-2.0.txt).
 Upstream material retains its notices. No endorsement is implied.

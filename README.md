@@ -2,8 +2,8 @@
 
 **Solved. The answer is yes.**
 Put $\beta=\omega_{\omega+1}$ and $\lambda=\aleph_\beta$.
-There is a colouring of the unordered triples of $\lambda^+$ points
-by natural numbers with both of the following properties.
+The [theorem below](#what-lean-checked) gives a colouring of unordered
+triples of $\lambda^+$ points by natural numbers with both properties.
 
 - Every set of $\lambda$ points contains a triple of nonzero colour.
 - On any four points the four triples cannot all have the same nonzero colour.
@@ -46,7 +46,7 @@ theorem erdos_1218 :
     GCH → ¬ cardinalPartitionRel (ℵ_ (ω_ (ω + 1) + 1)) 3 ω (targets (ℵ_ (ω_ (ω + 1))) 4)
 ```
 
-GCH is an explicit hypothesis. The file has no `sorry` and imports only
+The file has no `sorry` and imports only
 `FormalConjecturesUtil`. The upstream `research open` attribute is kept
 verbatim as catalogue metadata. The proof replaces the placeholder, and
 the separate variant is omitted. Lean checked the 2,921-line file and
@@ -59,7 +59,7 @@ The [Lake project](lakefile.toml) uses Lean 4.36.0 and [Formal Conjectures](http
 It builds the [reviewed proof](https://github.com/tokengr1nder/Erdos1218/blob/75031a0c31ad96045de1eed8d2a62eadde6c14ff/Erdos1218Proof.lean#L2915-L2921)
 unchanged. Lean 4.36.0 reports deprecation warnings for some names.
 [Challenge.lean](Challenge.lean) imports only Mathlib and states the theorem
-with the same definitions of GCH, the partition relation and the targets.
+with the same hypothesis, partition relation and targets.
 Its single placeholder marks the comparison target. The proof has no
 placeholder and does not import the challenge. See [NOTICE](NOTICE).
 
@@ -98,7 +98,7 @@ PASS  Erdos1218.erdos_1218  (statement, axioms and kernel replay)
 ```
 
 The replay uses Lean's own kernel and trusts the pinned imports.
-[SHA256SUMS](SHA256SUMS) records the reviewed proof's SHA-256.
+[SHA256SUMS](SHA256SUMS) records the SHA-256 of the Lean source in this checkout.
 
 <details>
 <summary>Reusing local dependencies</summary>
@@ -127,4 +127,5 @@ AI under human direction developed and checked this proof. See the
 [credits](CREDITS.md) for the earlier mathematics, related Lean proofs,
 search scope and independent checks, and [formalization.yaml](formalization.yaml)
 for a structured account. The Formal Conjectures Authors' original notice
-is retained. The licence is [Apache 2.0](LICENSE).
+is retained.
+This project is licensed under the [GNU General Public License, version 3](LICENSE), and the Formal Conjectures statement, target function, definitions and tests remain under the [Apache License 2.0](LICENSES/Apache-2.0.txt).

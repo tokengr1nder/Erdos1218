@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Copyright 2026 Tokengrinder.
+# SPDX-License-Identifier: GPL-3.0-only
 # Check the published source in a new directory with the pinned Lean toolchain.
 set -Eeuo pipefail
 trap 'echo "Verification failed at line $LINENO" >&2' ERR
@@ -25,7 +27,11 @@ export ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1
 unit=Erdos1218Proof
 src="$unit.lean"
 question="$fc/FormalConjectures/ErdosProblems/1218.lean"
-diff -u <(head -n 94 "$question") <(sed -n '1,79p;2902,2916p' "$src")
+test "$(git hash-object "$question")" = 46af96fa789c51ef60d1614c8f456bd6495efbeb
+# Compare the notice, definitions, tests, question and declaration. Omit the
+# local licence lines, spaces between notice paragraphs and the historical note.
+diff -u <(head -n 94 "$question" | sed '1,15{ /^$/d; };85,90d') \
+        <(sed -n '1p;5,79p;2902,2906p;2913,2916p' "$src")
 test "$(grep -E '^((public|meta|private) )*import ' "$src")" = 'public import FormalConjecturesUtil'
 if grep -nE '\b(sorry|admit|axiom|unsafe|native_decide|implemented_by|extern|run_tac)\b' "$src"; then
   echo "Unexpected proof dependency" >&2
