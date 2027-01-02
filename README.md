@@ -1,5 +1,7 @@
 # Erdős problem 1218 in Lean
 
+[Palomar entry](https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-02-000040) · [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1218.lean) · [Erdős problem 1218](https://www.erdosproblems.com/1218)
+
 **Solved. The answer is yes.**
 Put $\beta=\omega_{\omega+1}$ and $\lambda=\aleph_\beta$.
 The [theorem below](#what-lean-checked) gives a colouring of unordered
